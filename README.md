@@ -13,7 +13,7 @@ Poems, analytics and opinion, moved from the WordPress blog at karthikraja.blog.
 
 ## Pictures
 `src/data/images.json` lists every picture and where it came from on the old blog.
-The "Save pictures in the repository" workflow downloads them into `public/images/` and commits them.
+The 52 pictures are saved in `public/images/`. For new ones, run the "Save pictures in the repository" workflow: it saves them on a `save-pictures` branch to merge with a pull request.
 The deploy workflow also downloads any that are missing before each build.
 
 ## Importing again from WordPress
@@ -24,6 +24,10 @@ turns them into `src/posts/` and `src/data/`. It overwrites both, so hand edits 
 1. Put `karthikraja.blog` in `public/CNAME` (the site then builds for the domain instead of the github.io address).
 2. In Squarespace DNS, point karthikraja.blog at GitHub Pages, as for karthikraja.photography.
 3. In the repository's Settings › Pages, set the custom domain and turn on Enforce HTTPS.
+
+## Safety
+`main` is protected by a ruleset like the photography site's: it can't be deleted or force-pushed, and
+changes go in through a pull request whose "build" check has passed. A pull request can be undone with Revert.
 
 ## Run locally
 ```
