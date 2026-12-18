@@ -123,6 +123,9 @@ def special(slug, h):
                    r'<figure>\1 alt="Lionel Messi bathing baby Lamine Yamal in a blue tub" loading="lazy"><figcaption>Lionel Messi and baby Lamine Yamal, UNICEF charity calendar shoot, 2007</figcaption></figure>', h)
     if slug.startswith('the-fake-news-explosion'):
         h = re.sub(r'<figure>(<img src="/images/2017/01/kp4yax1[^>]*>)</figure>', r'<figure>\1<figcaption>Picture by WildYucatanMan on Imgur</figcaption></figure>', h)
+    if slug.startswith('jessica-ennis'):  # this chart is already broken on the WordPress blog (file gone, HTTP 404)
+        h = re.sub(r'<figure><img src="/images/2016/08/heptathlon-2016[^>]*>(<figcaption>.*?</figcaption>)?</figure>\s*', '', h, flags=re.S)
+        images.pop('https://karthikrajasite.files.wordpress.com/2016/08/heptathlon-2016.jpg', None)
     if slug == 'chasing-you-forever':
         h = h.replace('<p>Yeah!', '<p class="chorus">Yeah!')
     return h
@@ -157,7 +160,8 @@ for p in posts_in:
     imgs = re.findall(r'<img src="([^"]+)"', body)
     feat = local_image(p['featured']) if p.get('featured') else None
     hero = local_image(HERO[slug]) if slug in HERO else None
-    cover = hero or feat or (imgs[0] if imgs else None)
+    known = {'/images/' + f for f in images.values()}
+    cover = next((c for c in (hero, feat, *imgs) if c in known), None)
     poem = cat == 'Poetry'
     lines = []
     if poem:
