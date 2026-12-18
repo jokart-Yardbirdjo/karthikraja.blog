@@ -1,0 +1,40 @@
+---
+// Each post, at the same address it had on the WordPress blog (/YYYY/MM/DD/slug/),
+// so old links keep working once karthikraja.blog points here.
+import Site from '../layouts/Site.astro';
+import Card from '../components/Card.astro';
+import { all, base, href, img, longDate, readTime } from '../lib/posts.js';
+
+const bodies = import.meta.glob('../posts/*.html', { query: '?raw', import: 'default', eager: true });
+export function getStaticPaths() {
+  return all.map((p) => ({ params: { path: p.path.replace(/^\/|\/$/g, '') }, props: { post: p } }));
+}
+const { post: p } = Astro.props;
+const key = p.cat.toLowerCase();
+const isPoem = p.cat === 'Poetry';
+const body = String(bodies[`../posts/${p.slug}.html`]).replace(/(src|href)="\/(?!\/)/g, `$1="${base}/`);
+const more = [...all.filter((x) => x.cat === p.cat && x.slug !== p.slug), ...all.filter((x) => x.cat !== p.cat)].slice(0, 3);
+const description = p.dek || (p.lines.length ? p.lines.join(' / ') : p.title);
+---
+<Site title={p.title} current={key} overlay={!!p.hero} description={description} image={img(p.cover) || undefined} type="article">
+  {p.hero ? (
+    <header class="a-hero">
+      <img src={img(p.hero)} alt="">
+      <div class="a-top"><a href={`${base}/${key}/`}>← {p.cat}</a><span>{p.date.slice(0, 4)}</span></div>
+      <div class="a-txt"><p class="kicker">{p.cat}</p><h1>{p.title}</h1>{p.dek && <p class="dek">{p.dek}</p>}</div>
+    </header>
+  ) : (
+    <header class="a-head">
+      <a class="back" href={`${base}/${key}/`}>← Karthik Raja · {p.cat}</a>
+      <p class="kicker">{p.cat}</p><h1>{p.title}</h1>{p.dek && <p class="dek">{p.dek}</p>}
+    </header>
+  )}
+  <div class="actbar"><div><span>By <b>Karthik Raja</b></span><span>Published {longDate(p.date)}</span><span>{readTime(p)}</span></div></div>
+  <article class:list={['body', isPoem ? 'verse' : 'prose']} set:html={body} />
+  {p.tags.length > 0 && <div class="tags">{p.tags.map((t) => <span>{t}</span>)}</div>}
+  <p class="sign">Karthik</p>
+  <section class="more wrap" aria-labelledby="h-more">
+    <div class="sec-head"><div><p class="eyebrow">Keep reading</p><h2 id="h-more">More {isPoem ? 'poems' : 'writing'}</h2></div><a href={`${base}/writing/`}>All writing →</a></div>
+    <div class="cards">{more.map((x) => <Card post={x} />)}</div>
+  </section>
+</Site>

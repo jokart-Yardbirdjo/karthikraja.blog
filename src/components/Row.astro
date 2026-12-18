@@ -1,0 +1,15 @@
+---
+// A titled row of cards that scrolls sideways, like Stories on the photography site's home page.
+import Card from './Card.astro';
+const { id, eyebrow, title, posts, more, moreLabel } = Astro.props;
+---
+<section class="sec wrap" aria-labelledby={`h-${id}`}>
+  <div class="sec-head">
+    <div><p class="eyebrow">{eyebrow}</p><h2 id={`h-${id}`}>{title}</h2></div>
+    <div class="r">
+      {posts.length > 3 && <div class="arrows"><button type="button" data-row={`r-${id}`} data-dir="-1" aria-label="Scroll back">←</button><button type="button" data-row={`r-${id}`} data-dir="1" aria-label="Scroll forward">→</button></div>}
+      <a href={more}>{moreLabel}</a>
+    </div>
+  </div>
+  <div class="row" id={`r-${id}`}>{posts.map((p) => <Card post={p} />)}</div>
+</section>

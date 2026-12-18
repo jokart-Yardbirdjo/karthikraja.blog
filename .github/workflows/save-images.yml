@@ -1,0 +1,29 @@
+name: Save pictures in the repository
+
+# Downloads the posts' pictures from the old blog (src/data/images.json) and commits them
+# under public/images/, so the site keeps working after the WordPress blog goes away.
+on:
+  push:
+    branches: [main]
+    paths: ['src/data/images.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-images.mjs
+      - name: Commit new pictures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add public/images
+          git diff --cached --quiet || git commit -m "Save pictures from the old blog"
+          git push

@@ -1,0 +1,37 @@
+---
+import Site from '../layouts/Site.astro';
+import Row from '../components/Row.astro';
+import site from '../data/site.json';
+import { base, all, categories, inCategory, img } from '../lib/posts.js';
+const forest = all.find((p) => p.slug === 'the-lesson-of-the-forest');
+---
+<Site title="Karthik Raja · Poems, analytics & opinion" current="home" overlay
+      description="Karthik Raja's writing: poems for the people he loves, data side projects, and opinion.">
+  <section class="hero" aria-label="Karthik Raja">
+    <img src={site.hero.src} alt={site.hero.alt} fetchpriority="high">
+    <div class="hero-in"><div class="wrap">
+      <div>
+        <h1>Karthik Raja</h1>
+        <p class="sub">{site.role}</p>
+        <p class="tag">{site.brand}</p>
+        <nav class="doors" aria-label="Sections">{categories.map((c) => <a href={`${base}/${c.key}/`}>{c.name}</a>)}</nav>
+      </div>
+      <div class="credit"><b>{site.hero.title}</b>{site.hero.place}<br>{site.hero.note}<br><a href={site.photographyUrl}>From the photography →</a></div>
+    </div></div>
+  </section>
+
+  <Row id="latest" eyebrow="Latest" title="New on the page" posts={all.slice(0, 6)} more={`${base}/writing/`} moreLabel="All writing →" />
+  {categories.map((c) => (
+    <Row id={c.key} eyebrow={c.name} title={c.title} posts={inCategory(c.key)} more={`${base}/${c.key}/`} moreLabel={`All ${c.name.toLowerCase()} →`} />
+  ))}
+
+  <section class="quote"><div class="wrap">
+    <blockquote>“Every part of this world is beautiful. Go and see this #BeautifulWorld for yourself, and you’ll realize we are all #MoreAlike than different.”</blockquote>
+    <p class="about">Karthik Raja grew up between India and Jamaica, went to college in India and Pennsylvania, and has spent his working life in Chicago. A constant analyzer and logical problem solver by trade, he writes poems for the people he loves and runs the numbers on whatever catches his eye.<br><a href={`${base}/about/`}>More about Karthik →</a></p>
+  </div></section>
+
+  <section class="wrap photo-band">
+    {forest?.hero && <img src={img(forest.hero)} alt="Looking up into the redwood canopy at Muir Woods National Monument" loading="lazy">}
+    <div><p class="eyebrow">Also by Karthik</p><h2>The photographs live next door</h2><p>Travel stories, galleries from every trip, and fine art prints are on the photography site.</p><a class="btn" href={site.photographyUrl}>Visit karthikraja.photography ↗</a></div>
+  </section>
+</Site>

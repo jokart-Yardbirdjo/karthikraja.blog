@@ -1,0 +1,11 @@
+---
+import Site from '../layouts/Site.astro';
+import site from '../data/site.json';
+import { base } from '../lib/posts.js';
+---
+<Site title="Page not found">
+  <div class="wrap notfound">
+    <h1 class="page-title"><em>Not here</em></h1>
+    <p class="lede">That page isn’t on this site. The travel stories have moved to the <a href={site.photographyUrl}>photography site</a>; the poems, analytics and opinion pieces are all under <a href={`${base}/writing/`}>Writing</a>.</p>
+  </div>
+</Site>

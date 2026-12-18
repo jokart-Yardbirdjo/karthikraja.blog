@@ -1,0 +1,10 @@
+---
+import Site from '../../layouts/Site.astro';
+import List from '../../components/List.astro';
+import site from '../../data/site.json';
+import { inCategory } from '../../lib/posts.js';
+const c = site.categories.poetry;
+---
+<Site title={c.name} current="poetry" description={c.lede}>
+  <List current="poetry" title={c.name} lede={c.lede} posts={inCategory('poetry')} />
+</Site>

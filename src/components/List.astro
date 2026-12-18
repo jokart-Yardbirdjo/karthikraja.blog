@@ -1,0 +1,13 @@
+---
+// The Writing page and each category page: a title, filter chips and every matching post.
+import Card from './Card.astro';
+import { base, categories } from '../lib/posts.js';
+const { current, title, lede, posts } = Astro.props;
+const chips = [{ key: 'writing', name: 'All', url: `${base}/writing/` }, ...categories.map((c) => ({ ...c, url: `${base}/${c.key}/` }))];
+---
+<div class="wrap">
+  <h1 class="page-title"><em>{title}</em></h1>
+  <p class="lede">{lede}</p>
+  <nav class="chips" aria-label="Filter">{chips.map((c) => <a href={c.url} aria-current={c.key === current ? 'page' : undefined}>{c.name}</a>)}</nav>
+  <div class="cards">{posts.map((p) => <Card post={p} />)}</div>
+</div>

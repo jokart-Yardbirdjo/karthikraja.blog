@@ -1,0 +1,19 @@
+{
+  "name": "Karthik Raja",
+  "role": "Poet, analyst & storyteller",
+  "brand": "Art + Science = #BeautifulWorld",
+  "photographyUrl": "https://karthikraja.photography/",
+  "hero": {
+    "src": "https://photos.smugmug.com/Explore/Americancities/Chicago/i-37CKV6f/3/M5jVRHJHKV9QrcQBHjNB94wW3cZC9BWZKqhsrr7sB/X3/Chicago%202010%20%2833%20of%2055%29-X3.jpg",
+    "alt": "Chicago Harbor Lighthouse at sunset with the moon rising over Lake Michigan",
+    "title": "Chicago Harbor Lighthouse",
+    "place": "Lake Michigan, Chicago",
+    "note": "Best Photograph, Chicago Magazine, May 2022"
+  },
+  "categories": {
+    "poetry": { "name": "Poetry", "title": "Verse, mostly for the family", "lede": "Verse for the people and moments that matter: anniversaries, birthdays, mothers, forests and Valentine’s Days. Some of it is now set to music." },
+    "analytics": { "name": "Analytics", "title": "Running the numbers", "lede": "A data scientist’s side projects: everyday questions, real data, and the math behind the answer." },
+    "opinion": { "name": "Opinion", "title": "Things I can’t stop thinking about", "lede": "Takes on films, football, the news, and whatever else won’t leave my head." }
+  },
+  "analytics": { "googleMeasurementId": "" }
+}

@@ -1,0 +1,18 @@
+---
+// A post on a list: its picture, or for a poem without one its first lines, then the title.
+import { href, img, readTime } from '../lib/posts.js';
+const { post: p } = Astro.props;
+---
+<a class="card" href={href(p)}>
+  {p.cover ? (
+    <div class="ph"><img src={img(p.cover)} alt="" loading="lazy" decoding="async" /></div>
+  ) : p.lines.length ? (
+    <div class="pg"><p class="verse" set:html={p.lines.map((l) => l.replace(/&/g, '&amp;').replace(/</g, '&lt;')).join('<br>')} /><span class="mark" aria-hidden="true">“</span></div>
+  ) : (
+    <div class="pg"><p class="big">{p.title}</p><span class="mark" aria-hidden="true">¶</span></div>
+  )}
+  <p class="meta"><i>{p.cat}</i> · {p.date.slice(0, 4)} · {readTime(p)}</p>
+  <h3>{p.title}</h3>
+  {p.dek && <p class="d">{p.dek}</p>}
+  <span class="go">{p.cat === 'Poetry' ? (p.video ? 'Listen and read' : 'Read the poem') : 'Read the piece'} →</span>
+</a>

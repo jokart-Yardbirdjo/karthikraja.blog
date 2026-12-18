@@ -1,0 +1,62 @@
+---
+import '../styles/site.css';
+import site from '../data/site.json';
+import { base, categories } from '../lib/posts.js';
+interface Props { title: string; description?: string; current?: string; overlay?: boolean; image?: string; type?: string }
+const { title, description = 'Poems, analytics and opinion by Karthik Raja.', current, overlay = false, type = 'website' } = Astro.props;
+const fullTitle = current === 'home' ? title : `${title} · Karthik Raja`;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const image = Astro.props.image ? new URL(Astro.props.image, Astro.site).href : site.hero.src;
+const ga = (site.analytics?.googleMeasurementId || '').trim();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <meta property="og:type" content={type}>
+  <meta property="og:site_name" content="Karthik Raja">
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={pageUrl}>
+  <meta property="og:image" content={image}>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href={pageUrl}>
+  <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Karthik Raja · Writing" href={`${base}/rss.xml`}>
+  <link rel="sitemap" href={`${base}/sitemap.xml`}>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  {/^G-[A-Z0-9]+$/i.test(ga) && <Fragment set:html={`<script async src="https://www.googletagmanager.com/gtag/js?id=${ga}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga}');</script>`} />}
+</head>
+<body class:list={[{ home: current === 'home' }]}>
+  <header class:list={['site-head', { overlay }]} id="head">
+    <div class="wrap">
+      <a class="brand" href={`${base}/`}>Karthik Raja</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href={`${base}/writing/`} data-r="writing" aria-current={current === 'writing' ? 'page' : undefined}>Writing</a>
+        {categories.map((c) => <a href={`${base}/${c.key}/`} aria-current={current === c.key ? 'page' : undefined}>{c.name}</a>)}
+        <a class="n-about" href={`${base}/about/`} aria-current={current === 'about' ? 'page' : undefined}>About</a>
+        <a class="n-photo" href={site.photographyUrl}>Photography ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>Words © {new Date().getFullYear()} Karthik Raja. All rights reserved.</span>
+      <span><a href={`${base}/writing/`}>Writing</a> · {categories.map((c) => <><a href={`${base}/${c.key}/`}>{c.name}</a> · </>)}<a href={`${base}/about/`}>About</a> · <a href={site.photographyUrl}>Photography</a> · <a href={`${base}/rss.xml`}>RSS</a></span>
+    </div>
+  </footer>
+  <script is:inline>
+    (function(){
+      var h=document.getElementById('head');
+      if(h.classList.contains('overlay')){var u=function(){h.classList.toggle('solid',scrollY>innerHeight*0.7)};addEventListener('scroll',u,{passive:true});u();}
+      document.addEventListener('click',function(e){var b=e.target.closest('button[data-row]');if(!b)return;var r=document.getElementById(b.dataset.row);r.scrollBy({left:+b.dataset.dir*r.clientWidth*0.8,behavior:'smooth'});});
+    })();
+  </script>
+</body>
+</html>

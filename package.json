@@ -1,0 +1,14 @@
+{
+  "name": "karthikraja-blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "images": "node scripts/fetch-images.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "5.18.2"
+  }
+}

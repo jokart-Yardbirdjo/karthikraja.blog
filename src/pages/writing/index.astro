@@ -1,0 +1,8 @@
+---
+import Site from '../../layouts/Site.astro';
+import List from '../../components/List.astro';
+import { all } from '../../lib/posts.js';
+---
+<Site title="Writing" current="writing" description="Every poem, analysis and opinion piece by Karthik Raja.">
+  <List current="writing" title="Writing" lede="Poems, analysis and opinion, written between the trips." posts={all} />
+</Site>

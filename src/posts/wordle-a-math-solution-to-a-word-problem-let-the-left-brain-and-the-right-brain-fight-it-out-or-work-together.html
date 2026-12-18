@@ -1,0 +1,50 @@
+<figure><img src="/images/nyt/03xp-wordle-superjumbo.png" alt="" loading="lazy"><figcaption>WORDLE &#8211; <a href="https://www.powerlanguage.co.uk/wordle/">https://www.powerlanguage.co.uk/wordle/</a> · Image: The New York Times</figcaption></figure>
+<p>The world needed a diversion. The world needed something to unite us all. Who would have thought, a simple word game, born out of the purity of love, would be the answer! My WORDLE!</p>
+<p>Today, after my 10 year old and I solved it, we sent the superbly well designed result page to my wife who was upstairs. We then forwarded it to my mom who is across the oceans in India. We then discussed it as a family on a video call. It brought us all together. </p>
+<p>To be fair, the game isn&#8217;t unique. As a 10 year old, many decades ago, I remember being addicted to the game Mastermind. Travelling on British Airways, they used to hand these out to kids. What a great experience that was! Today my kids get backpacks with coloring books. I wish they would go back to board games. The concept was very similar. The guesser had to find the right 4 colors and the right sequence. The clue giver uses the black and white pins &#8211; black for right color in right place and white for right color in the wrong place. My brother and I spent hours playing it. </p>
+<figure><img src="/images/2022/01/mastermind.jpg" alt="" loading="lazy"><figcaption>Mastermind </figcaption></figure>
+<p>Everyone has their own logic to solve the daily WORDLE puzzle. This is part of the charm. Invariably we end up discussing the sequence of words that led us to the solution and it all begins with the first word. Endless debates on the best word to start with have occurred and maybe even been written about. For the first few days I was using the word FAINT and did pretty well. Then I switched to AROSE as I saw R and S being used more. My mom was using ADIEU. Others used AUDIO. My second word was most often LUCID. (I don&#8217;t play Hard Mode&#8230; I actually think it makes it worse.) </p>
+<p>While I&#8217;ve loved word games &#8211; Scrabble, Boggle, Crosswords etc&#8230; I am also a Data Scientist. An Engineer. A Math lover. So this morning I decided to test my logic. My biggest conclusion was that all these words and more are equally good words to start with, don&#8217;t let the analysis paralyze you. YOUR first word is YOUR best word. But if you are interested my thought process read on.</p>
+<h3>Source files</h3>
+<ol><li>I needed to get my hands on the 2315 words that the game uses. I found it on Github. (<a href="https://gist.github.com/cfreshman/a03ef2cba789d8cf00c08f767e0fad7b">https://gist.github.com/cfreshman/a03ef2cba789d8cf00c08f767e0fad7b</a>)</li><li>I also found the list of all the Allowed words &#8211; 12947 of them. <a href="https://gist.github.com/cfreshman/cdcdf777450c5b5301e439061d29694c">https://gist.github.com/cfreshman/cdcdf777450c5b5301e439061d29694c</a></li></ol>
+<h3>Definitions</h3>
+<p>WORDLE word &#8211; one of the 2315 words that are answers in the puzzle.</p>
+<p>ALLOWED word &#8211; one of the 12947 words that can be guessed</p>
+<h3>Frequency of Occurrence in all letters</h3>
+<p>Easy to do in Excel, I separated the words into individual letters using Text to Columns. </p>
+<figure><img src="/images/2022/01/wordle-0.jpg" alt="" loading="lazy"></figure>
+<p>I then did a =COUNTIF function and counted the frequency of each letter. No surprise E is the most common occurrence, appearing 1233 times out of a total of 11575 (2315*5). More than 10%. A was next, followed by R, O and T. </p>
+<p>Immediately the first starting word became obvious. ORATE. </p>
+<figure><img src="/images/2022/01/wordle-01.jpg" alt="" loading="lazy"></figure>
+<h3>Number of words each letter appears in</h3>
+<p>The next interesting question to ask also became obvious. How many words do each of the letters appear in? Continuing on the analysis, using the =FIND function and the =SUM function, it was easy to see that the letter A appears in 908 of the 215 words. The letter b in 267 of the words. </p>
+<figure><img src="/images/2022/01/wordle-1.jpg" alt="" loading="lazy"></figure>
+<p>The full list is below. The letter E occurs in 1055 words &#8211; 46% of all words. Again looking at the list below, ORATE is a great word to start with. If you want to get as many letters opened up in 3 tries, then ORATE, INCUS, LYMPH are great 3 words to open with. (Assuming your aim is to guarantee a solve, and not necessarily in the minimum words and you are not playing Hard Mode). </p>
+<figure><img src="/images/2022/01/wordle-2.jpg" alt="" loading="lazy"></figure>
+<p><strong>First Word whose letters appear in the most words &#8211; highest chance of getting  atleast 1 Yellow on the first try. </strong></p>
+<p>Take the word ORATE. The A appears in the word ABACK. The A and E appears in the next WORDLE word ABASE. Using the =FIND function and the =UNIQUE function, and then the =SUM function it was easy to see that the letters of ORATE appear in 2119 of the 2315 WORDLE words. </p>
+<figure><img src="/images/2022/01/wordle-3.jpg" alt="" loading="lazy"></figure>
+<p>Next, I needed to check all the 12947 words. Old school VB macros to the rescue. A simple for loop, cycling through the words, and letting Excel do the calculations. </p>
+<figure><img src="/images/2022/01/wordle-4.jpg" alt="" loading="lazy"></figure>
+<h3>The Top 40 words whose letters occur in the most words</h3>
+<p>The word AUREI (a gold coin of ancient Rome, worth 25 silver denarii) is the top word. the letters &#8211; 4 vowels and the letter R appear in 2200 &#8211; 95% of all words. The letters of the word ADIEU appears in 2152 words. The letters of ARISE, RAISE is the WORDLE word with the highest percentage. 2146 words have one of those letters. ALONE, AROSE, AUDIO are all great words. </p>
+<figure><img src="/images/2022/01/wordle-5.jpg" alt="" loading="lazy"></figure>
+<h3>More Consonants &#8211; less vowels in first word</h3>
+<p>Another good approach is to identify as many consonants as possible, early. ALERT &#8211; &gt; 91%. See all words whose letters occur in more than 90% of WORDLE words. LEANT, YEAST, STARE are all good words. </p>
+<p>If you go with ALERT, a good second word could be NOISY &#8211; 81% of words. </p>
+<figure><img src="/images/2022/01/wordle-6.jpg" alt="" loading="lazy"></figure>
+<h3>Aiming for maximum tiles turned Yellow or Green</h3>
+<p>Using the =UNIQUE function, I was able to get the unique letters in each word. Then we can count how many of the letters from each of the Allowed word appears in each of the WORDLE word. I took an average of all words that they appear in. Here are the Top 40 words. </p>
+<p>ARETS is the leader here but it does fall lower on the Number of words the letters appear in. It is also not a WORDLE word. STARE scores high, so does ALERT, IRATE and AROSE. ORATE scores high here too, but strangely it is not a WORDLE word. </p>
+<figure><img src="/images/2022/01/wordle-7.jpg" alt="" loading="lazy"></figure>
+<h3>So what&#8217;s the best option</h3>
+<p>ALERT IRATE AROSE STARE ARISE LEARN SANER CATER LEAST TEARY AISLE &#8211; all WORDLE words</p>
+<p>AUREI, ARETS, ADIEU, ORATE &#8211; great Allowed Words but won&#8217;t get you a hit on TRY ONE. </p>
+<h3>Interesting question to ponder on&#8230; Bonus points</h3>
+<p>What is a 5 letter word that is an ANAGRAM for the most 5 letter words? Example &#8211; LATER, ALERT, ALTER &#8211; same 5 letters and all 3 are acceptable WORDLE answer. I found another word that has 4 options. </p>
+<h3>My Strategy</h3>
+<p>First word &#8211; AROSE</p>
+<p>Second word &#8211; UNLIT</p>
+<h3>Don&#8217;t be afraid to PIVOT</h3>
+<p>This week we ran into WINCE. If you had INCE figured out, W, M, S, P are all possible as the first letter. Pivot and instead of guessing one of those, form WIMPS as an example. It will give you the consonant you were looking for. </p>
+<p>Like I said in the beginning, it is good to understand the math, the probability, the logic, but nothing is more fun than racking your head for that elusive word. Have fun with WORDLE! </p>

@@ -1,0 +1,10 @@
+---
+import Site from '../../layouts/Site.astro';
+import { base } from '../../lib/posts.js';
+import about from '../../posts/about.html?raw';
+const body = about.replace(/(src|href)="\/(?!\/)/g, `$1="${base}/`);
+---
+<Site title="About" current="about" description="About Karthik Raja: analyst, problem solver, photographer and poet.">
+  <div class="wrap"><h1 class="page-title"><em>About</em></h1></div>
+  <article class="body about-body" set:html={body} />
+</Site>
